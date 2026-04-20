@@ -20,18 +20,21 @@ export default function FindingsFilter({
   counts,
 }: FindingsFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       {OPTIONS.map((opt) => (
         <button
           key={opt.value}
           onClick={() => onChange(opt.value)}
-          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
             active === opt.value
-              ? 'bg-navy-900 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              ? 'bg-ink-900 text-paper'
+              : 'border border-ink-100 bg-paper text-ink-500 hover:border-ink-200 hover:text-ink-900'
           }`}
         >
-          {opt.label} ({counts[opt.value]})
+          {opt.label}
+          <span className={`ml-1.5 ${active === opt.value ? 'text-paper/60' : 'text-ink-400'}`}>
+            {counts[opt.value]}
+          </span>
         </button>
       ))}
     </div>

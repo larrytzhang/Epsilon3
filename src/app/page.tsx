@@ -198,9 +198,9 @@ export default function Home() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex flex-1 flex-col items-center px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <main className="flex flex-1 flex-col items-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         {state.phase === 'landing' && (
           <LandingView
             onFileSelect={handleFileSelect}

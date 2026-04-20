@@ -1,7 +1,4 @@
-import {
-  DocumentTextIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 
 interface FileInfoProps {
   file: File;
@@ -21,22 +18,20 @@ function extensionLabel(name: string): string {
 
 export default function FileInfo({ file, onRemove }: FileInfoProps) {
   return (
-    <div className="flex items-center gap-4 rounded-lg border border-gray-200 bg-white p-4">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-info-bg">
-        <DocumentTextIcon className="h-5 w-5 text-info" />
-      </div>
+    <div className="flex items-center gap-4 rounded-lg border border-ink-100 bg-paper-2/40 px-4 py-3">
+      <span className="rounded border border-ink-200 bg-paper px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-ink-500">
+        {extensionLabel(file.name)}
+      </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-gray-900">
+        <p className="truncate text-sm font-medium text-ink-900">
           {file.name}
         </p>
-        <p className="text-xs text-gray-500">
-          {extensionLabel(file.name)} &middot; {formatSize(file.size)}
-        </p>
+        <p className="text-xs text-ink-500">{formatSize(file.size)}</p>
       </div>
       <button
         onClick={onRemove}
         aria-label="Remove file"
-        className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+        className="rounded p-1 text-ink-400 transition-colors hover:bg-paper hover:text-accent"
       >
         <XMarkIcon className="h-5 w-5" />
       </button>

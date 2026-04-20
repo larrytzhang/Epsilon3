@@ -1,8 +1,3 @@
-import {
-  DocumentMagnifyingGlassIcon,
-  ShieldCheckIcon,
-  ClockIcon,
-} from '@heroicons/react/24/outline';
 import FileDropZone from './FileDropZone';
 import SampleButtons from './SampleButtons';
 import type { SampleProcedure } from '@/lib/samples';
@@ -17,10 +12,9 @@ interface LandingViewProps {
 /**
  * Landing page rendered before any file is selected.
  *
- * Three jobs:
- *   1) Tell the reviewer what this is and who built it (hero).
- *   2) Let them try it in one click (sample buttons), or upload their own (drop zone).
- *   3) Set expectations for what the report will look like (value props).
+ * Hero sets context, drop zone + samples let the reviewer start in one click,
+ * and a quiet fact strip at the bottom tells them what the output contains
+ * without resorting to colorful template chrome.
  */
 export default function LandingView({
   onFileSelect,
@@ -28,18 +22,17 @@ export default function LandingView({
   busy,
 }: LandingViewProps) {
   return (
-    <div className="w-full max-w-3xl animate-fade-in-up">
+    <div className="w-full max-w-2xl animate-fade-in-up">
       {/* Hero */}
-      <div className="mb-8 text-center">
-        <span className="inline-flex items-center rounded-full border border-info-border bg-info-bg px-3 py-1 text-xs font-semibold uppercase tracking-wider text-info">
-          Demo prototype
-        </span>
-        <h2 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Turn raw procedure docs into compliance reports
+      <div className="mb-12 text-center">
+        <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-ink-400">
+          A portfolio demo for Epsilon3
+        </p>
+        <h2 className="font-[family-name:var(--font-serif)] text-4xl font-medium leading-[1.1] tracking-tight text-ink-900 sm:text-5xl">
+          Turn raw procedure docs into compliance reports.
         </h2>
-        <p className="mt-3 text-base text-gray-600 sm:text-lg">
-          A working prototype of <span className="font-semibold text-gray-900">Epsilon3&rsquo;s &ldquo;Adapt with AI&rdquo;</span> workflow:
-          drop a PDF, DOCX, or TXT procedure and Claude returns a structured
+        <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
+          Drop a PDF, DOCX, or TXT procedure and Claude returns a structured
           compliance report against eight aerospace standards.
         </p>
       </div>
@@ -50,47 +43,36 @@ export default function LandingView({
       {/* Sample buttons — one-click demo path */}
       <SampleButtons onPick={onPickSample} disabled={busy} />
 
-      {/* Value props */}
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <ValueProp
-          icon={<DocumentMagnifyingGlassIcon className="h-5 w-5 text-info" />}
-          title="Eight standards"
-          desc="AS9100, MIL-STD-882, ANSI Z535, NASA-STD, and more."
+      {/* Quiet fact strip — replaces boxed colored icons */}
+      <dl className="mt-16 grid grid-cols-1 gap-8 border-t border-ink-100 pt-10 sm:grid-cols-3">
+        <FactItem
+          label="Standards evaluated"
+          value="AS9100 · MIL-STD-882 · ANSI Z535 · NASA-STD + more"
         />
-        <ValueProp
-          icon={<ShieldCheckIcon className="h-5 w-5 text-pass" />}
-          title="Actionable findings"
-          desc="Each gap cites a section and a specific recommendation."
+        <FactItem
+          label="Typical turnaround"
+          value="~30 seconds per document"
         />
-        <ValueProp
-          icon={<ClockIcon className="h-5 w-5 text-warn" />}
-          title="~30 seconds"
-          desc="Structured JSON output you can export and pipe anywhere."
+        <FactItem
+          label="Output"
+          value="Structured JSON with citations and recommendations"
         />
-      </div>
+      </dl>
     </div>
   );
 }
 
 /**
- * Single value-prop tile shown under the drop zone.
+ * Single fact item in the bottom strip — small uppercase label + one-line
+ * description. Keeps the hero-to-dropzone path uncluttered.
  */
-function ValueProp({
-  icon,
-  title,
-  desc,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  desc: string;
-}) {
+function FactItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
-      <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-md bg-gray-50">
-        {icon}
-      </div>
-      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
-      <p className="mt-1 text-sm leading-snug text-gray-500">{desc}</p>
+    <div>
+      <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-400">
+        {label}
+      </dt>
+      <dd className="mt-2 text-sm leading-snug text-ink-700">{value}</dd>
     </div>
   );
 }

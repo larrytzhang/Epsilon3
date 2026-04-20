@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { CloudArrowUpIcon } from '@heroicons/react/24/outline';
+import { ArrowUpTrayIcon } from '@heroicons/react/24/outline';
 
 interface FileDropZoneProps {
   onFileSelect: (file: File) => void;
@@ -12,8 +12,8 @@ interface FileDropZoneProps {
 /**
  * Drag-and-drop file picker for procedure documents.
  *
- * Accepts PDF / DOCX / TXT, validates only the most basic things here
- * (the parent runs MIME + size checks; the API does deeper validation).
+ * Accepts PDF / DOCX / TXT. Validation happens in the parent + API; this
+ * component only handles the interaction.
  */
 export default function FileDropZone({ onFileSelect, disabled }: FileDropZoneProps) {
   const [isDragging, setIsDragging] = useState(false);
@@ -70,21 +70,21 @@ export default function FileDropZone({ onFileSelect, disabled }: FileDropZonePro
         if (disabled) return;
         if (e.key === 'Enter' || e.key === ' ') handleClick();
       }}
-      className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-14 transition-colors ${
+      className={`flex flex-col items-center justify-center rounded-lg border border-dashed px-6 py-12 transition-colors ${
         disabled
-          ? 'cursor-not-allowed border-gray-200 bg-gray-50 opacity-70'
+          ? 'cursor-not-allowed border-ink-100 bg-paper-2/40 opacity-70'
           : isDragging
-            ? 'cursor-pointer border-info bg-info-bg'
-            : 'cursor-pointer border-gray-300 bg-white hover:border-gray-400 hover:bg-gray-50'
+            ? 'cursor-pointer border-accent bg-accent-softer'
+            : 'cursor-pointer border-ink-200 bg-paper-2/40 hover:border-accent hover:bg-accent-softer/60'
       }`}
     >
-      <CloudArrowUpIcon
-        className={`mb-4 h-12 w-12 ${isDragging ? 'text-info' : 'text-gray-400'}`}
+      <ArrowUpTrayIcon
+        className={`mb-3 h-5 w-5 ${isDragging ? 'text-accent' : 'text-ink-400'}`}
       />
-      <p className="text-base font-medium text-gray-700">
+      <p className="text-sm font-medium text-ink-900">
         {isDragging ? 'Drop your file here' : 'Drag and drop your procedure document'}
       </p>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="mt-1 text-xs text-ink-500">
         or click to browse &mdash; PDF, DOCX, or TXT up to 10 MB
       </p>
       <input

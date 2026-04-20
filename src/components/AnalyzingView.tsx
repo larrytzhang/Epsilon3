@@ -1,17 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
+import { CheckIcon } from '@heroicons/react/24/outline';
 import { COMPLIANCE_STANDARDS } from '@/lib/ai';
 
 /**
  * Phased "analyzing" indicator shown while Claude is working.
  *
  * Progress dots animate through the eight standards being checked. The
- * dots are illustrative — the real call is one Claude request — but they
- * orient the reviewer to *what* is being evaluated and how long to wait.
- *
- * No fake progress bar. We tell the truth: ~30s with up-to-60s ceiling.
+ * cadence is illustrative — the real call is one Claude request — but it
+ * orients the reviewer to *what* is being evaluated and how long to wait.
  */
 
 const STEP_INTERVAL_MS = 1500;
@@ -33,53 +31,50 @@ export default function AnalyzingView() {
 
   return (
     <div className="w-full max-w-xl animate-fade-in-up">
-      <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+      <div className="rounded-lg border border-ink-100 bg-paper-2/40 p-8">
         <div className="mb-6 flex items-center gap-3">
-          <div className="relative h-3 w-3">
-            <span className="absolute inset-0 animate-ping rounded-full bg-info opacity-60" />
-            <span className="relative block h-3 w-3 rounded-full bg-info" />
+          <div className="relative h-2.5 w-2.5">
+            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
+            <span className="relative block h-2.5 w-2.5 rounded-full bg-accent" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-gray-900">
+            <h2 className="font-[family-name:var(--font-serif)] text-lg font-medium text-ink-900">
               Analyzing procedure
             </h2>
-            <p className="text-xs text-gray-500">
-              Claude is reviewing the document against eight standards &mdash;
-              this typically takes ~30 seconds.
+            <p className="text-xs text-ink-500">
+              Reviewing the document against eight standards — typically ~30 seconds.
             </p>
           </div>
-          <span className="ml-auto text-xs font-mono text-gray-400">
+          <span className="ml-auto font-mono text-xs text-ink-400">
             {String(elapsed).padStart(2, '0')}s
           </span>
         </div>
 
-        <ul className="space-y-2">
+        <ul className="space-y-1">
           {COMPLIANCE_STANDARDS.map((s, i) => {
             const isDone = i < completed;
             const isActive = i === completed;
             return (
               <li
                 key={s.id}
-                className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors ${
-                  isActive ? 'bg-info-bg' : ''
-                }`}
+                className="flex items-center gap-3 rounded-md px-2 py-1.5 text-sm"
               >
                 {isDone ? (
-                  <CheckCircleIcon className="h-4 w-4 flex-shrink-0 text-pass" />
+                  <CheckIcon className="h-4 w-4 flex-shrink-0 text-accent" strokeWidth={2.5} />
                 ) : isActive ? (
                   <span className="h-4 w-4 flex-shrink-0">
-                    <span className="block h-4 w-4 animate-spin rounded-full border-2 border-info border-t-transparent" />
+                    <span className="block h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent" />
                   </span>
                 ) : (
-                  <span className="h-4 w-4 flex-shrink-0 rounded-full border-2 border-gray-200" />
+                  <span className="h-4 w-4 flex-shrink-0 rounded-full border border-ink-200" />
                 )}
                 <span
                   className={
                     isDone
-                      ? 'text-gray-500 line-through decoration-gray-300'
+                      ? 'text-ink-400'
                       : isActive
-                        ? 'font-medium text-gray-900'
-                        : 'text-gray-500'
+                        ? 'font-medium text-ink-900'
+                        : 'text-ink-500'
                   }
                 >
                   {s.name}

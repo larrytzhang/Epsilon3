@@ -1,5 +1,3 @@
-import { ExclamationCircleIcon } from '@heroicons/react/24/solid';
-
 interface ErrorBannerProps {
   error: { code: string; message: string };
   onReset: () => void;
@@ -49,7 +47,7 @@ const FRIENDLY: Record<string, { title: string; hint: string }> = {
   },
   INVALID_RESPONSE: {
     title: 'Unexpected server response',
-    hint: 'The server returned something the client couldn\u2019t parse. Please try again.',
+    hint: 'The server returned something the client couldn’t parse. Please try again.',
   },
   INTERNAL_ERROR: {
     title: 'Something went wrong',
@@ -65,16 +63,16 @@ export default function ErrorBanner({ error, onReset }: ErrorBannerProps) {
 
   return (
     <div className="w-full max-w-lg animate-fade-in-up">
-      <div className="rounded-xl border border-fail-border bg-fail-bg p-6">
+      <div className="rounded-lg border border-fail-border bg-fail-bg p-6">
         <div className="flex items-start gap-3">
-          <ExclamationCircleIcon className="mt-0.5 h-6 w-6 flex-shrink-0 text-fail" />
+          <span className="mt-2 block h-2 w-2 shrink-0 rounded-full bg-fail" />
           <div className="flex-1">
-            <h2 className="text-base font-semibold text-gray-900">
+            <h2 className="font-[family-name:var(--font-serif)] text-lg font-medium text-ink-900">
               {friendly.title}
             </h2>
-            <p className="mt-1 text-sm text-gray-700">{friendly.hint}</p>
+            <p className="mt-1 text-sm text-ink-700">{friendly.hint}</p>
             {error.message !== friendly.hint && (
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 text-xs text-ink-500">
                 <span className="font-mono">{error.code}</span> &mdash; {error.message}
               </p>
             )}
@@ -83,7 +81,7 @@ export default function ErrorBanner({ error, onReset }: ErrorBannerProps) {
         <div className="mt-5 flex justify-end">
           <button
             onClick={onReset}
-            className="rounded-md bg-navy-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-800"
+            className="rounded-md bg-ink-900 px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent"
           >
             Start over
           </button>

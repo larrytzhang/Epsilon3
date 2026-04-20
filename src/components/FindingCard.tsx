@@ -1,10 +1,4 @@
 import type { ComplianceFinding } from '@/lib/types';
-import {
-  CheckCircleIcon,
-  XCircleIcon,
-  ExclamationTriangleIcon,
-  MinusCircleIcon,
-} from '@heroicons/react/24/solid';
 
 interface FindingCardProps {
   finding: ComplianceFinding;
@@ -12,77 +6,72 @@ interface FindingCardProps {
 
 const statusConfig: Record<
   ComplianceFinding['status'],
-  { icon: typeof CheckCircleIcon; color: string; label: string }
+  { dot: string; label: string; labelClass: string }
 > = {
-  pass: { icon: CheckCircleIcon, color: 'text-pass', label: 'Pass' },
-  fail: { icon: XCircleIcon, color: 'text-fail', label: 'Fail' },
-  warning: {
-    icon: ExclamationTriangleIcon,
-    color: 'text-warn',
-    label: 'Warning',
-  },
-  'not-applicable': {
-    icon: MinusCircleIcon,
-    color: 'text-gray-400',
-    label: 'N/A',
-  },
+  pass: { dot: 'bg-pass', label: 'Pass', labelClass: 'text-pass' },
+  fail: { dot: 'bg-fail', label: 'Fail', labelClass: 'text-fail' },
+  warning: { dot: 'bg-warn', label: 'Warning', labelClass: 'text-warn' },
+  'not-applicable': { dot: 'bg-ink-300', label: 'N/A', labelClass: 'text-ink-500' },
 };
 
 const severityStyle: Record<ComplianceFinding['severity'], string> = {
-  critical: 'bg-fail/10 text-fail border-fail-border',
-  major: 'bg-warn/10 text-warn border-warn-border',
-  minor: 'bg-info/10 text-info border-info-border',
-  info: 'bg-gray-100 text-gray-600 border-gray-200',
+  critical: 'border-fail-border bg-fail-bg text-fail',
+  major: 'border-warn-border bg-warn-bg text-warn',
+  minor: 'border-info-border bg-info-bg text-info',
+  info: 'border-ink-100 bg-paper-2/40 text-ink-500',
 };
 
 /**
- * One finding rendered as a card. Layout: icon + title + severity chip on
- * top, dense metadata strip, then description, then a recommendation block
- * (only if the finding has one — pass/N-A findings don't need fixing).
+ * One finding rendered as a card. A small status dot + title + severity
+ * chip up top, a dense metadata strip, then the description and an
+ * optional recommendation block (only when the finding has one).
  */
 export default function FindingCard({ finding }: FindingCardProps) {
   const sc = statusConfig[finding.status];
-  const Icon = sc.icon;
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 transition-shadow hover:shadow-sm">
-      <div className="flex flex-wrap items-start gap-2">
-        <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${sc.color}`} />
-        <h4 className="flex-1 text-sm font-semibold text-gray-900">
-          {finding.title}
-        </h4>
+    <div className="rounded-lg border border-ink-100 bg-paper p-5 transition-colors hover:border-ink-200">
+      <div className="flex flex-wrap items-start gap-3">
+        <span className={`mt-1.5 block h-2 w-2 shrink-0 rounded-full ${sc.dot}`} />
+        <div className="flex-1">
+          <h4 className="text-sm font-semibold text-ink-900">{finding.title}</h4>
+          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-500">
+            <span className={`font-medium ${sc.labelClass}`}>{sc.label}</span>
+            <span className="text-ink-300">·</span>
+            <span>
+              Standard <span className="text-ink-700">{finding.standard}</span>
+            </span>
+            {finding.location && (
+              <>
+                <span className="text-ink-300">·</span>
+                <span>
+                  Location <span className="text-ink-700">{finding.location}</span>
+                </span>
+              </>
+            )}
+          </div>
+        </div>
         <span
-          className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${severityStyle[finding.severity]}`}
+          className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${severityStyle[finding.severity]}`}
         >
           {finding.severity}
         </span>
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
-        <span>
-          Standard: <span className="font-medium text-gray-700">{finding.standard}</span>
-        </span>
-        {finding.location && (
-          <span>
-            Location: <span className="font-medium text-gray-700">{finding.location}</span>
-          </span>
-        )}
-      </div>
-
-      <p className="mt-2 text-xs italic text-gray-500">
+      <p className="mt-3 text-xs italic text-ink-500">
         Requirement: {finding.requirement}
       </p>
 
-      <p className="mt-2 text-sm leading-relaxed text-gray-700">
+      <p className="mt-2 text-sm leading-relaxed text-ink-700">
         {finding.description}
       </p>
 
       {finding.recommendation && (
-        <div className="mt-3 rounded-md border border-info-border bg-info-bg p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-info">
+        <div className="mt-4 border-l-2 border-accent bg-accent-softer/60 px-4 py-3">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
             Recommendation
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-700">
+          <p className="mt-1 text-sm leading-relaxed text-ink-700">
             {finding.recommendation}
           </p>
         </div>

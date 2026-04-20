@@ -15,29 +15,29 @@ interface ReportViewProps {
 }
 
 /**
- * Top-level report layout. Order is intentional: title, verdict + summary
- * (the parts a reviewer reads first), standards-checked (proof of breadth),
- * findings (the meat), then a quiet metadata footer.
+ * Top-level report layout. Order is intentional: title, verdict + summary,
+ * standards-checked (breadth), findings (the meat), then a quiet metadata
+ * footer.
  */
 export default function ReportView({ report, onReset }: ReportViewProps) {
   return (
     <div className="w-full max-w-4xl animate-fade-in-up">
       {/* Title row */}
-      <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-400">
             Compliance report
           </p>
-          <h2 className="mt-1 text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">
+          <h2 className="mt-2 font-[family-name:var(--font-serif)] text-3xl font-medium leading-tight tracking-tight text-ink-900 sm:text-4xl">
             {report.documentTitle}
           </h2>
-          <p className="mt-1 text-sm text-gray-500">{report.documentType}</p>
+          <p className="mt-2 text-sm text-ink-500">{report.documentType}</p>
         </div>
         <div className="flex items-center gap-2">
           <ExportButton report={report} />
           <button
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-ink-200 bg-paper px-4 py-2 text-sm font-medium text-ink-700 transition-colors hover:border-accent hover:text-accent"
           >
             <ArrowPathIcon className="h-4 w-4" />
             New analysis
@@ -46,7 +46,7 @@ export default function ReportView({ report, onReset }: ReportViewProps) {
       </div>
 
       {/* Score + Summary */}
-      <div className="mb-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="mb-10 rounded-lg border border-ink-100 bg-paper-2/40 p-6 sm:p-7">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <ScoreBadge score={report.overallScore} />
           <ReportSummary summary={report.summary} />

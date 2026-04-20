@@ -41,18 +41,16 @@ export default function FindingsSection({ findings }: FindingsSectionProps) {
   }, [findings]);
 
   return (
-    <div className="mb-8">
-      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500">
-        Findings ({filtered.length})
-      </h3>
-      <FindingsFilter
-        active={filter}
-        onChange={setFilter}
-        counts={counts}
-      />
-      <div className="mt-4 space-y-3">
+    <div className="mb-10">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-400">
+          Findings ({filtered.length})
+        </h3>
+        <FindingsFilter active={filter} onChange={setFilter} counts={counts} />
+      </div>
+      <div className="space-y-3">
         {filtered.length === 0 && (
-          <p className="py-8 text-center text-sm text-gray-400">
+          <p className="py-8 text-center text-sm text-ink-400">
             No findings match this filter.
           </p>
         )}

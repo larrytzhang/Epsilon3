@@ -1,6 +1,5 @@
 'use client';
 
-import { DocumentTextIcon } from '@heroicons/react/24/outline';
 import { SAMPLE_PROCEDURES, type SampleProcedure } from '@/lib/samples';
 
 interface SampleButtonsProps {
@@ -11,7 +10,7 @@ interface SampleButtonsProps {
 }
 
 /**
- * Renders the "Try a sample procedure" row beneath the file drop zone.
+ * "Try a sample" row beneath the file drop zone.
  *
  * Why this exists: a cold reviewer (e.g. an Epsilon3 engineer) won't have
  * a procedure document handy. A one-click sample is the difference between
@@ -19,14 +18,10 @@ interface SampleButtonsProps {
  */
 export default function SampleButtons({ onPick, disabled }: SampleButtonsProps) {
   return (
-    <div className="mt-6">
-      <div className="mb-3 flex items-center gap-3">
-        <div className="h-px flex-1 bg-gray-200" />
-        <span className="text-xs font-medium uppercase tracking-wider text-gray-500">
-          Or try a sample
-        </span>
-        <div className="h-px flex-1 bg-gray-200" />
-      </div>
+    <div className="mt-8">
+      <p className="mb-3 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-ink-400">
+        Or try a sample
+      </p>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {SAMPLE_PROCEDURES.map((sample) => (
@@ -35,15 +30,12 @@ export default function SampleButtons({ onPick, disabled }: SampleButtonsProps) 
             type="button"
             onClick={() => onPick(sample)}
             disabled={disabled}
-            className="group flex flex-col items-start gap-1 rounded-lg border border-gray-200 bg-white px-4 py-3 text-left transition-all hover:border-info hover:shadow-sm disabled:cursor-not-allowed disabled:opacity-60"
+            className="group flex flex-col items-start gap-1 rounded-lg border border-ink-100 bg-paper-2/40 px-4 py-3 text-left transition-colors hover:border-accent hover:bg-accent-softer disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <div className="flex items-center gap-2">
-              <DocumentTextIcon className="h-4 w-4 text-info" />
-              <span className="text-sm font-semibold text-gray-900">
-                {sample.label}
-              </span>
-            </div>
-            <span className="text-xs leading-snug text-gray-500">
+            <span className="text-sm font-medium text-ink-900 group-hover:text-accent">
+              {sample.label}
+            </span>
+            <span className="text-xs leading-snug text-ink-500">
               {sample.expectation}
             </span>
           </button>

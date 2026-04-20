@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  weight: ['400', '500', '600', '700'],
+});
 
 /**
  * Page metadata. Keeps the social-share preview professional when the demo
@@ -12,7 +17,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 export const metadata: Metadata = {
   title: 'Procedure Compliance Checker — AI review for aerospace procedures',
   description:
-    'Drop a procedure document and get a structured compliance report against eight aerospace standards in ~30 seconds. A portfolio prototype of Epsilon3\u2019s Adapt with AI workflow, built by Larry Zhang.',
+    'Drop a procedure document and get a structured compliance report against eight aerospace standards in ~30 seconds. A portfolio prototype of Epsilon3’s Adapt with AI workflow, built by Larry Zhang.',
   applicationName: 'Procedure Compliance Checker',
   authors: [{ name: 'Larry Zhang' }],
   openGraph: {
@@ -33,7 +38,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0c1428',
+  themeColor: '#faf9f5',
 };
 
 export default function RootLayout({
@@ -42,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${sourceSerif.variable}`}>
       <body className="min-h-screen font-[family-name:var(--font-inter)]">
         {children}
       </body>
