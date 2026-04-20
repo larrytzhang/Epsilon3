@@ -1,0 +1,38 @@
+THRUSTER VALVE REPLACEMENT PROCEDURE
+
+1.0 PURPOSE
+Replace the bipropellant thruster valve on the orbital maneuvering system.
+
+2.0 PREREQUISITES
+- Propulsion system depressurized
+- Technician available
+
+3.0 EQUIPMENT
+- Wrench set
+- Replacement valve
+- Leak detector
+
+4.0 PROCEDURE
+
+4.1 Isolate the thruster feed line by closing the upstream isolation valve.
+
+4.2 Disconnect the electrical connector from the thruster valve.
+
+4.3 Remove the four mounting bolts from the valve body.
+
+4.4 Remove the old valve. Be careful with residual propellant.
+
+4.5 Clean the mating surface. Make sure it looks good.
+
+4.6 Install the new valve onto the mounting flange. Tighten bolts appropriately.
+
+4.7 Reconnect the electrical connector.
+
+4.8 Open the upstream isolation valve to repressurize the feed line.
+
+4.9 Check for leaks. If a leak is found, fix it.
+
+4.10 Verify valve actuates properly by commanding open and close cycles.
+
+5.0 COMPLETION
+Procedure complete. Notify the lead engineer.
